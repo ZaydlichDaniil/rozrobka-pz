@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# {{ ansible_managed }}
+# Архівує каталоги {{ backup_dirs | join(', ') }} у {{ local_home }}/backups
+# і видаляє архіви, старші за {{ backup_keep_days }} днів.
+set -euo pipefail
+
+DEST="{{ local_home }}/backups"
+STAMP="$(date +%Y-%m-%d_%H-%M)"
+ARCHIVE="$DEST/home-$STAMP.tar.gz"
+
+mkdir -p "$DEST"
+cd "{{ local_home }}"
+tar -czf "$ARCHIVE" {% for d in backup_dirs %}"{{ d }}" {% endfor %}
+
+find "$DEST" -name 'home-*.tar.gz' -mtime +{{ backup_keep_days }} -delete
+echo "$(date '+%F %T') backup created: $ARCHIVE"

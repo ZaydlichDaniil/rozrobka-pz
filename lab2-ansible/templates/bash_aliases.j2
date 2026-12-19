@@ -1,0 +1,5 @@
+# {{ ansible_managed }}
+{% for a in shell_aliases %}
+alias {{ a.name }}='{{ a.command }}'
+{% endfor %}
+export PATH="$HOME/bin:$PATH"
