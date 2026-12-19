@@ -1,0 +1,110 @@
+
+PLAY [Налаштування локальної робочої станції] **********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [5.1 Встановити ім'я хоста] ***********************************************
+changed: [localhost]
+
+TASK [5.1 Прописати ім'я хоста в /etc/hosts для 127.0.1.1] *********************
+changed: [localhost]
+
+TASK [5.1 Встановити часовий пояс] *********************************************
+changed: [localhost]
+
+TASK [5.1 Встановити пакет locales] ********************************************
+ok: [localhost]
+
+TASK [5.1 Згенерувати локаль] **************************************************
+changed: [localhost]
+
+TASK [5.2 Оновити систему (safe upgrade)] **************************************
+changed: [localhost]
+
+TASK [5.2 Встановити базові пакети] ********************************************
+changed: [localhost]
+
+TASK [5.2 Видалити непотрібні пакети] ******************************************
+changed: [localhost]
+
+TASK [5.2 Увімкнути та запустити unattended-upgrades] **************************
+ok: [localhost]
+
+TASK [5.3 Створити ~/.ssh] *****************************************************
+ok: [localhost]
+
+TASK [5.3 Згенерувати ключ ed25519 (наявний не перезаписується)] ***************
+changed: [localhost]
+
+TASK [5.3 Розгорнути ~/.ssh/config] ********************************************
+changed: [localhost]
+
+TASK [5.3 Прочитати публічний ключ] ********************************************
+ok: [localhost]
+
+TASK [5.3 Показати публічний ключ (додати в GitHub -> Settings -> SSH keys)] ***
+ok: [localhost] => {
+    "msg": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBCtDrtFVhSdrv0hj5SzOf4pbhGrQ7JgH8721HpBRgMj root@ws-zaidlich"
+}
+
+TASK [5.4 Встановити nginx] ****************************************************
+ok: [localhost]
+
+TASK [5.4 Вимкнути сайт за замовчуванням] **************************************
+changed: [localhost]
+
+TASK [5.4 Створити корінь сайту (власник — користувач)] ************************
+changed: [localhost]
+
+TASK [5.4 Розгорнути конфігурацію сайту dev] ***********************************
+changed: [localhost]
+
+TASK [5.4 Увімкнути сайт dev] **************************************************
+changed: [localhost]
+
+TASK [5.4 Перевірити синтаксис конфігурації nginx] *****************************
+ok: [localhost]
+
+TASK [5.4 Розгорнути сторінку index.html] **************************************
+changed: [localhost]
+
+TASK [5.4 Переконатися, що nginx запущений і в автозапуску] ********************
+changed: [localhost]
+
+TASK [5.4 Застосувати зміни конфігурації nginx до перевірки] *******************
+
+RUNNING HANDLER [Reload nginx] *************************************************
+changed: [localhost]
+
+TASK [5.4 Перевірити сторінку (очікуємо HTTP 200)] *****************************
+ok: [localhost]
+
+TASK [5.5 Створити робочі каталоги в ~] ****************************************
+changed: [localhost] => (item=projects)
+changed: [localhost] => (item=bin)
+changed: [localhost] => (item=backups)
+
+TASK [5.5 Розгорнути ~/.bash_aliases] ******************************************
+changed: [localhost]
+
+TASK [5.5 Налаштувати git (ім'я, пошта, гілка за замовчуванням)] ***************
+changed: [localhost] => (item={'name': 'user.name', 'value': 'Daniil Zaydlich'})
+changed: [localhost] => (item={'name': 'user.email', 'value': 'ZaydlichDaniil@users.noreply.github.com'})
+changed: [localhost] => (item={'name': 'init.defaultBranch', 'value': 'main'})
+
+TASK [5.6 Встановити cron] *****************************************************
+ok: [localhost]
+
+TASK [5.6 Увімкнути та запустити cron] *****************************************
+ok: [localhost]
+
+TASK [5.6 Розгорнути скрипт резервного копіювання ~/bin/backup-home.sh] ********
+changed: [localhost]
+
+TASK [5.6 Додати завдання cron для резервного копіювання] **********************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=32   changed=21   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

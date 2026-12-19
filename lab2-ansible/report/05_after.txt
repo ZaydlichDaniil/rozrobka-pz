@@ -1,0 +1,45 @@
+### hostnamectl
+ Static hostname: ws-zaidlich
+       Icon name: computer-vm
+         Chassis: vm 💽
+      Machine ID: fbe4d53065e747c0b8f32261072aac6a
+         Boot ID: e45f3dcba9274eae95016d8138fb999c
+    Product UUID: 00cbbf07-a0d8-214f-a074-8336fb782404
+  Virtualization: oracle
+Operating System: Kali GNU/Linux Rolling
+          Kernel: Linux 7.2.15+kali-amd64
+    Architecture: x86-64
+ Hardware Vendor: innotek GmbH
+  Hardware Model: VirtualBox
+ Hardware Serial: 0
+Hardware Version: 1.2
+Firmware Version: VirtualBox
+   Firmware Date: Fri 2006-12-01
+    Firmware Age: 20y 2w 4d
+
+### timedatectl
+               Local time: Sun 2026-12-20 01:15:43 EET
+           Universal time: Sat 2026-12-19 23:15:43 UTC
+                 RTC time: Sat 2026-12-19 23:15:43
+                Time zone: Europe/Kyiv (EET, +0200)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+### sudo ufw status
+sudo: ufw: command not found
+
+### locale -a | grep uk
+uk_UA.utf8
+
+### curl http://127.0.0.1:8080
+<!DOCTYPE html>
+<html lang="uk">
+<head><meta charset="utf-8"><title>Робоча станція ws-zaidlich</title></head>
+<body>
+<h1>ws-zaidlich налаштовано через Ansible</h1>
+<p>ОС: Kali 2026.4</p>
+<p>Користувач: root</p>
+<p>Виконав: Зайдліч Данііл, ІСТ-23-1</p>
+</body>
+</html>
