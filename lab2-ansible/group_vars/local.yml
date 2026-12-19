@@ -1,0 +1,47 @@
+---
+student_name: "Зайдліч Данііл, ІСТ-23-1"
+local_user: "{{ lookup('env', 'USER') }}"
+local_home: "{{ lookup('env', 'HOME') }}"
+
+# 5.1 Ім'я хоста, часовий пояс, локаль
+workstation_hostname: ws-zaidlich
+timezone: Europe/Kyiv
+system_locale: uk_UA.UTF-8
+
+# 5.2 Пакети
+base_packages:
+  - htop
+  - curl
+  - git
+  - vim
+  - tree
+  - build-essential
+  - python3-venv
+  - unattended-upgrades
+removed_packages:
+  - telnet
+  - ftp
+
+# 5.5 Робоче середовище користувача
+dev_dirs:
+  - projects
+  - bin
+  - backups
+shell_aliases:
+  - { name: ll, command: "ls -alF" }
+  - { name: gs, command: "git status" }
+  - { name: update, command: "sudo apt update && sudo apt upgrade" }
+git_user_name: "Daniil Zaydlich"
+git_user_email: "ZaydlichDaniil@users.noreply.github.com"
+
+# 5.4 Локальний вебсервер
+nginx_dev_port: 8080
+nginx_dev_root: /var/www/dev
+
+# 5.6 Резервне копіювання домашнього каталогу
+backup_dirs:
+  - projects
+  - bin
+backup_keep_days: 7
+backup_hour: "20"
+backup_minute: "30"
